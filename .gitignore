@@ -1,0 +1,23 @@
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.bak
+
+# LaTeX temporary files
+*.aux
+*.out
+*.synctex.gz
+
+# Simulation outputs: regenerate from source
+results/
+
+# System files
+.DS_Store
+.ipynb_checkpoints/
