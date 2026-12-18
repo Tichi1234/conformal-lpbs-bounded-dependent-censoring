@@ -1,4 +1,4 @@
-# Sensitivity-Robust Conformal Lower Prediction Bounds
+# Conformal Lower Predictive Bounds for Right-Censored Survival Data under Bounded Departures from Independent Censoring
 
 This repository contains the simulation code accompanying the
 research on sensitivity analysis for conformal lower prediction
