@@ -21,3 +21,8 @@ results/
 # System files
 .DS_Store
 .ipynb_checkpoints/
+
+# ACTG 175 data and generated outputs
+actg175/data/*.csv
+actg175/results/
+actg175/conda_env/
