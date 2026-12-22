@@ -3,7 +3,7 @@ import pandas as pd
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUT = ROOT / "results/actg175_individual_bounds_reconstructed.csv"
+INPUT = ROOT / "results/actg175_individual_bounds_c05.csv"
 OUT = ROOT / "results/tipping_points"
 
 df = pd.read_csv(INPUT)

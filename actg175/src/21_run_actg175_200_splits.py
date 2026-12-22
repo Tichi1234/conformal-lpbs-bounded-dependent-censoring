@@ -64,7 +64,7 @@ def censoring_survival(cox, features, hazard_times,
 # Fit one split
 # ------------------------------------------------------------
 
-def fit_one_split(data, split_data, split_number):
+def fit_one_split(data, split_data, split_number, horizon_threshold):
 
     d = data.merge(
         split_data[["pidnum", "partition"]],
@@ -153,7 +153,7 @@ def fit_one_split(data, split_data, split_number):
 
         G_train = np.exp(-H * risk_train)
 
-        if np.quantile(G_train, 0.10) >= HORIZON_THRESHOLD:
+        if np.quantile(G_train, 0.10) >= horizon_threshold:
             valid_tau.append(candidate)
 
     tau = max(valid_tau) if valid_tau else grid[0]
@@ -317,6 +317,14 @@ def main():
         help="Number of initial splits to run (default: 200)."
     )
 
+    parser.add_argument(
+        "--threshold",
+        type=float,
+        choices=[0.4, 0.5, 0.6],
+        default=0.5,
+        help="Horizon-selection threshold (default: 0.5)."
+    )
+
     args = parser.parse_args()
 
     if not 1 <= args.splits <= 200:
@@ -346,8 +354,10 @@ def main():
             )
 
         result = fit_one_split(
-            data, split_data, split_number
+            data, split_data, split_number, args.threshold
         )
+
+        result["G_threshold"] = args.threshold
 
         all_results.append(result)
 
@@ -363,18 +373,20 @@ def main():
     summary, diagnostics = summarise_results(individual)
 
     # Separate filenames preserve the original results.
+    suffix = f"c{int(args.threshold * 10):02d}"
+
     individual.to_csv(
-        OUT / "actg175_individual_bounds_reconstructed.csv",
+        OUT / f"actg175_individual_bounds_{suffix}.csv",
         index=False
     )
 
     summary.to_csv(
-        OUT / "actg175_bounds_reconstructed.csv",
+        OUT / f"actg175_bounds_{suffix}.csv",
         index=False
     )
 
     diagnostics.to_csv(
-        OUT / "actg175_diagnostics_reconstructed.csv",
+        OUT / f"actg175_diagnostics_{suffix}.csv",
         index=False
     )
 

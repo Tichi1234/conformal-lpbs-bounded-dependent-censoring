@@ -4,7 +4,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUT = ROOT / "results/actg175_individual_bounds_reconstructed.csv"
+INPUT = ROOT / "results/actg175_individual_bounds_c05.csv"
 DATA = ROOT / "results/tipping_points"
 FIG = ROOT / "results/figures"
 

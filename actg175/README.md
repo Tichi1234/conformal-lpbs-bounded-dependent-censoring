@@ -128,3 +128,23 @@ Hong Wang
 School of Mathematics and Statistics  
 Central South University  
 Email: wh@csu.edu.cn
+
+## 8. Horizon-threshold sensitivity analysis
+
+The horizon-selection rule was additionally evaluated using
+thresholds of 0.4 and 0.6, alongside the primary threshold of 0.5.
+
+Run the following commands from the repository root:
+
+    python actg175/src/21_run_actg175_200_splits.py --threshold 0.4
+    python actg175/src/21_run_actg175_200_splits.py --threshold 0.5
+    python actg175/src/21_run_actg175_200_splits.py --threshold 0.6
+
+Each execution generates separate individual-level predictions,
+aggregate summaries and split-level diagnostics.
+
+The threshold-specific outputs are saved in the ACTG results
+directory with suffixes c04, c05 and c06, respectively.
+
+The original analysis was verified against all 200 splits
+for each of the three horizon thresholds.
