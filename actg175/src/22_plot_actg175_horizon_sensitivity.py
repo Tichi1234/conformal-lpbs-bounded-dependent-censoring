@@ -203,7 +203,7 @@ for c in THRESHOLDS:
         linewidth=2,
         markersize=6,
         color=COLORS[c],
-        label=f"G threshold = {c}"
+        label=rf"$c = {c:g}$"
     )
 
     ax.fill_between(

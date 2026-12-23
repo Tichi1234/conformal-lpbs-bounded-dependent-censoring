@@ -108,7 +108,7 @@ These scripts generate the patient-level tipping-point figures, horizon-sensitiv
 - Primary horizon-selection threshold: 0.5.
 - Primary clinical tipping-point threshold: 365 days.
 
-The prediction algorithm is implemented in `src/prediction_procedures.py`.
+The prediction algorithm is implemented in `actg175/src/prediction_procedures.py`.
 
 ## 5. Reproducibility
 
