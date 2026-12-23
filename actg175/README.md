@@ -148,3 +148,22 @@ directory with suffixes c04, c05 and c06, respectively.
 
 The original analysis was verified against all 200 splits
 for each of the three horizon thresholds.
+
+## 9. Horizon-sensitivity figures and Table S3
+
+After generating the three threshold-specific analyses, run:
+
+    python actg175/src/22_plot_actg175_horizon_sensitivity.py
+
+This generates:
+
+- Figure 1: Aggregate horizon-selection sensitivity.
+- Figure 2: Individual-level paired horizon differences.
+- Table S3: Summary of horizon-threshold sensitivity.
+
+The figures are saved in PDF and PNG formats. Table S3
+is saved in CSV and LaTeX formats.
+
+The plotting script uses the three verified threshold-specific
+result datasets (c = 0.4, 0.5 and 0.6).
+
