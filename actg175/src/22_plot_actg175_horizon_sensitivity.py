@@ -104,10 +104,10 @@ print("Loaded individual predictions:", len(individual_all))
 
 
 # ============================================================
-# TABLE S3: Aggregate horizon-threshold sensitivity
+# TABLE B3: Aggregate horizon-threshold sensitivity
 # ============================================================
 
-table_s3 = (
+table_B3 = (
     split_all
     .groupby(["G_threshold", "gamma"])
     .agg(
@@ -131,24 +131,28 @@ table_s3 = (
     .reset_index()
 )
 
-table_s3 = table_s3.sort_values(
+table_B3 = table_B3.sort_values(
     ["G_threshold", "gamma"]
 ).reset_index(drop=True)
 
-if len(table_s3) != 18:
-    raise ValueError("Table S3 must contain 18 rows.")
+if len(table_B3) != 18:
+    raise ValueError("Table B3 must contain 18 rows.")
 
-csv_path = RESULTS / "Table_S3_horizon_threshold_sensitivity.csv"
-tex_path = RESULTS / "Table_S3_horizon_threshold_sensitivity.tex"
+csv_path = RESULTS / "Table_B3_horizon_threshold_sensitivity.csv"
+tex_path = RESULTS / "Table_B3_horizon_threshold_sensitivity.tex"
 
-table_s3.to_csv(csv_path, index=False)
+table_B3_output = table_B3.rename(
+    columns={"G_threshold": "c"}
+)
+
+table_B3_output.to_csv(csv_path, index=False)
 
 # Generate LaTeX table directly without requiring Jinja2.
 latex_lines = [
     r"\begin{table}[htbp]",
     r"\centering",
     r"\caption{Sensitivity of ACTG 175 lower predictive bounds to the horizon-selection threshold.}",
-    r"\label{tab:horizon_threshold_sensitivity}",
+    r"\label{tab:ACTG175_horizon_threshold_sensitivity}",
     r"\begin{tabular}{ccrrrrrrr}",
     r"\toprule",
     r"$c$ & $\Gamma$ & Median & P10 & P90 & "
@@ -156,7 +160,7 @@ latex_lines = [
     r"\midrule"
 ]
 
-for _, row in table_s3.iterrows():
+for _, row in table_B3.iterrows():
     latex_lines.append(
         f"{row['G_threshold']:.1f} & "
         f"{row['gamma']:g} & "
@@ -187,8 +191,8 @@ fig, ax = plt.subplots(figsize=(10, 5.5))
 
 for c in THRESHOLDS:
 
-    part = table_s3[
-        table_s3["G_threshold"] == c
+    part = table_B3[
+        table_B3["G_threshold"] == c
     ].sort_values("gamma")
 
     x = part["gamma"].to_numpy()
@@ -227,12 +231,12 @@ ax.legend(frameon=False)
 fig.tight_layout()
 
 fig.savefig(
-    FIGURES / "Figure1_Horizon_Aggregate_Sensitivity.pdf",
+    FIGURES / "Figure3_ACTG175_Horizon_Sensitivity.pdf",
     bbox_inches="tight"
 )
 
 fig.savefig(
-    FIGURES / "Figure1_Horizon_Aggregate_Sensitivity.png",
+    FIGURES / "Figure3_ACTG175_Horizon_Sensitivity.png",
     bbox_inches="tight"
 )
 
@@ -305,6 +309,7 @@ box_data = [
 axes[0].boxplot(
     box_data,
     tick_labels=[f"{g:g}" for g in GAMMAS],
+    whis=(5, 95),
     showfliers=False,
     patch_artist=False
 )
@@ -364,12 +369,12 @@ fig.suptitle(
 fig.tight_layout()
 
 fig.savefig(
-    FIGURES / "Figure2_Horizon_Individual_Sensitivity.pdf",
+    FIGURES / "Figure5_ACTG175_Horizon_Individual_Sensitivity.pdf",
     bbox_inches="tight"
 )
 
 fig.savefig(
-    FIGURES / "Figure2_Horizon_Individual_Sensitivity.png",
+    FIGURES / "Figure5_ACTG175_Horizon_Individual_Sensitivity.png",
     bbox_inches="tight"
 )
 
@@ -385,10 +390,10 @@ print("HORIZON SENSITIVITY OUTPUTS GENERATED SUCCESSFULLY")
 print("=" * 65)
 
 for filename in [
-    "Figure1_Horizon_Aggregate_Sensitivity.pdf",
-    "Figure1_Horizon_Aggregate_Sensitivity.png",
-    "Figure2_Horizon_Individual_Sensitivity.pdf",
-    "Figure2_Horizon_Individual_Sensitivity.png"
+    "Figure3_ACTG175_Horizon_Sensitivity.pdf",
+    "Figure3_ACTG175_Horizon_Sensitivity.png",
+    "Figure5_ACTG175_Horizon_Individual_Sensitivity.pdf",
+    "Figure5_ACTG175_Horizon_Individual_Sensitivity.png"
 ]:
     print(FIGURES / filename)
 
